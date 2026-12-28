@@ -178,7 +178,9 @@ function scanSegments(
 }
 
 const PLURAL_HEAD_RE = /\{\s*([a-z][a-zA-Z0-9]*)\s*,\s*plural\s*,\s*/y;
-const PLURAL_SELECTOR_RE = /(?:=(\d+)|([a-z]+))\s*\{/y;
+// The longest plural category has five letters. The bound keeps matching linear even without the
+// sticky flag, which code scanning does not take into account.
+const PLURAL_SELECTOR_RE = /(?:=(\d+)|([a-z]{1,5}))\s*\{/y;
 const WHITESPACE_RE = /\s*/y;
 
 function matchAt(re: RegExp, input: string, index: number): RegExpExecArray | null {
