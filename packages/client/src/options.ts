@@ -68,7 +68,8 @@ export function normalizeClientOptions(
   }
 
   const environment = options.environment?.trim() ? options.environment.trim() : null;
-  const baseUrl = (options.baseUrl?.trim() || DEFAULT_BASE_URL).replace(/\/+$/, '');
+  // Without the lookbehind, a long run of slashes that does not end the URL takes quadratic time.
+  const baseUrl = (options.baseUrl?.trim() || DEFAULT_BASE_URL).replace(/(?<!\/)\/+$/, '');
 
   return {
     apiKey: options.apiKey,

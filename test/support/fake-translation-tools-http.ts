@@ -92,10 +92,10 @@ export async function startFakeTranslationToolsHttp(): Promise<FakeTranslationTo
       res.writeHead(status, headers);
       res.end(payload);
     } catch (error) {
+      // The client swallows a failed request, so the test output is where the cause shows.
+      console.error(error);
       res.writeHead(500, { 'content-type': 'application/json; charset=utf-8' });
-      res.end(JSON.stringify({
-        error: error instanceof Error ? error.message : String(error),
-      }));
+      res.end(JSON.stringify({ error: 'The fake server failed. The test output has the cause.' }));
     }
   });
 

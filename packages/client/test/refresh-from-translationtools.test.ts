@@ -321,6 +321,18 @@ test('requests send raw Authorization and environment on locale, single-key, and
   }
 });
 
+// Guards the js/polynomial-redos code-scanning finding on the baseUrl option.
+test('a baseUrl with 100,000 slashes in its middle does not block createClient', () => {
+  const baseUrl = `http://127.0.0.1:9${'/'.repeat(100_000)}a`;
+
+  const startedAt = performance.now();
+  createClient({ apiKey: 'key', baseUrl }).dispose();
+  const elapsedMs = performance.now() - startedAt;
+
+  // Linear trimming takes a few milliseconds; quadratic trimming takes many seconds.
+  assert.ok(elapsedMs < 1_000, `createClient took ${Math.round(elapsedMs)} ms`);
+});
+
 test('file snapshot store restores refresh and client id; default store writes nothing', async () => {
   const tempRoot = await mkdtemp(path.join(os.tmpdir(), 'tt-snapshot-'));
   const snapshotPath = path.join(tempRoot, 'cache', 'translations.json');
